@@ -55,17 +55,17 @@ export function ContactPage() {
             <label className="contact-page__field">Name <input name="name" autoComplete="name" required maxLength={100} placeholder="Your name" /></label>
             <label className="contact-page__field">Email <input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label>
             <label className="contact-page__field"><span>Company <span className="contact-page__optional">(optional)</span></span><input name="company" autoComplete="organization" maxLength={100} placeholder="Your company" /></label>
-            <label className="contact-page__field">Interested in <select name="subject" required defaultValue=""><option value="" disabled>Select your topic</option>{topics.map(topic => <option key={topic}>{topic}</option>)}</select></label>
+            <label className="contact-page__field">Interested in <span className="contact-page__select"><select name="subject" required defaultValue=""><option value="" disabled>Select your topic</option>{topics.map(topic => <option key={topic}>{topic}</option>)}</select></span></label>
             <label className="contact-page__field contact-page__wide">Message <textarea name="message" required minLength={10} maxLength={3000} rows={5} placeholder="Tell me what you're working on…" /></label>
             <div className="contact-page__trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           </div>
           <div className="contact-page__form-bottom">
-            <button className="pill pill--large contact__cta" type="submit" disabled={status.kind === "sending"}><span className="contact__sheen" aria-hidden="true"/><span className="contact__cta-label">{status.kind === "sending" ? "Sending…" : "Send message ↗"}</span></button>
+            <button className="pill pill--large contact__cta" type="submit" disabled={status.kind === "sending"}><span className="contact__sheen" aria-hidden="true"/><span className="contact__cta-label">{status.kind === "sending" ? "Sending…" : "Send message"}</span><span className="contact__cta-arrow" aria-hidden="true">{status.kind !== "sending" ? "\u2197" : ""}</span></button>
             <p className="contact-page__status" data-kind={status.kind} role={status.kind === "error" ? "alert" : "status"} aria-live="polite">{status.message}</p>
           </div>
         </form>
       </div>
-      <footer className="contact__bar"><span>© {new Date().getFullYear()} {content.person.name}</span><a href="/">Portfolio</a><a href="https://www.linkedin.com/in/ashish-pimple-569338b9/" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+      <footer className="contact__bar"><span>&copy; {content.contact.copyrightYear} {content.person.name}</span><a href="/">Portfolio</a><a href="https://www.linkedin.com/in/ashish-pimple-569338b9/" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
     </main>
   );
 }

@@ -22,7 +22,7 @@ const BACK_SCALE = 0.92;
 const BACK_DIM = 0.45;
 
 /** Sticky stacking only runs when a card fits under its parking line. Keep in sync with work.css. */
-const STACK_QUERY = "(min-height: 561px)";
+const STACK_QUERY = "(min-width: 700px) and (min-height: 561px), (max-width: 699px) and (min-height: 700px)";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const parkTop = (el: Element) => parseFloat(getComputedStyle(el).top) || 0;
@@ -169,8 +169,8 @@ export function WorkIndex() {
                   <h3 className="work-card__name work-card__line font-display">{p.name}</h3>
                   <p className="work-card__meta work-card__line font-mono">
                     {p.kind}
-                    <span aria-hidden="true"> / </span>
-                    <span className="sr-only">, </span>
+                    <span className="work-card__cta-arrow" aria-hidden="true">{"\u2197"}</span>
+                        <span className="sr-only">, </span>
                     {p.year}
                   </p>
                   {p.role ? <p className="work-card__role work-card__line">{p.role}</p> : null}

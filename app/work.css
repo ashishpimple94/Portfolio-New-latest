@@ -129,7 +129,31 @@
 }
 .work-card__cta {
   margin-top: calc(14 * var(--xl));
+  min-height: 44px;
+  padding: 10px 18px;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: nowrap;
   text-decoration: none;
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.24);
+}
+.work-card__cta-arrow {
+  font-size: 17px;
+  line-height: 1;
+}
+@media (hover: hover) {
+  .work-card__cta:hover {
+    background: var(--color-ember);
+    border-color: var(--color-ember);
+    color: var(--color-ink);
+  }
+}
+.work-card__cta:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
 }
 
 /* darkens the card as the next one slides over it */
@@ -166,7 +190,7 @@
 
 /* Sticky stacking: only when a card fits under its parking line and motion is allowed.
    The height query matches STACK_QUERY in work-index.tsx. */
-@media (min-height: 561px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 700px) and (min-height: 561px) and (prefers-reduced-motion: no-preference), (max-width: 699px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .work-stack {
     row-gap: 6svh;
   }
@@ -238,7 +262,7 @@
     margin-top: 10px;
   }
 }
-@media (max-width: 699px) and (min-height: 561px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 699px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   /* the card has a fixed height here, so the cover takes what the text leaves */
   .work-card__media {
     aspect-ratio: auto;

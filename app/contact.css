@@ -302,3 +302,34 @@
 @media (max-width: 480px) { .contact-page__fields { grid-template-columns: 1fr; gap: 16px; } .contact-page__back { margin-bottom: 24px; } .contact-page__form-title { margin-bottom: 22px; } .contact-page__form { padding: 18px; } .contact-page__form button { width: 100%; } }
 
 .site-nav.site-nav--contact { mix-blend-mode: normal; background: rgb(5 5 7 / .86); backdrop-filter: blur(14px); }
+
+/* Native select remains accessible; the custom chevron matches the portfolio pills. */
+.contact-page__select { position: relative; display: block; min-width: 0; width: 100%; }
+.contact-page__select::after {
+  content: ""; position: absolute; right: 16px; top: 50%;
+  width: 8px; height: 8px; border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg);
+  pointer-events: none; color: var(--color-muted);
+}
+.contact-page__field :is(input,textarea,select) { box-sizing: border-box; min-width: 0; max-width: 100%; }
+.contact-page__select select {
+  appearance: none; display: block; padding-right: 36px; line-height: 1.4;
+  color-scheme: dark; cursor: pointer; text-overflow: ellipsis;
+}
+.contact-page__select select:invalid { color: var(--color-muted); }
+.contact-page__select option { background: var(--color-ink-2); color: var(--color-paper); }
+.contact-page__form .contact__cta {
+  min-height: 52px; padding: 14px 26px; gap: 12px;
+  font-size: 16px; line-height: 1.2; font-weight: 600;
+  background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink);
+}
+.contact-page__form .contact__cta-arrow { position: relative; font-size: 20px; line-height: 1; }
+.contact-page__form .contact__cta:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 4px; }
+.contact-page__form .contact__cta:disabled { opacity: .6; cursor: wait; }
+@media (hover: hover) {
+  .contact-page__form .contact__cta:not(:disabled):hover { background: var(--color-ember); border-color: var(--color-ember); color: var(--color-ink); }
+}
+@media (max-width: 699px) {
+  .contact-page__field :is(input,textarea,select) { font-size: 16px; }
+  .contact-page__form .contact__cta { width: 100%; }
+}

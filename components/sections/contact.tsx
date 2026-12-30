@@ -117,7 +117,6 @@ export function Contact() {
   const root = useRef<HTMLElement>(null);
   // Empty on the server and during hydration, then the live time.
   const time = useSyncExternalStore(subscribe, formatTime, () => "");
-  const year = new Date().getFullYear();
 
   useGSAP(
     () => {
@@ -321,7 +320,7 @@ export function Contact() {
       </ul>
       <div className="contact__bar">
         <span>
-          &copy; {year} {person.name}
+          &copy; {contact.copyrightYear} {person.name}
         </span>
         <span className="font-mono" suppressHydrationWarning>
           {time ? `${time} in ${city}` : "local time"}

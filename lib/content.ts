@@ -81,7 +81,7 @@ export const content = {
     /** The badge already shows the name and role, and the hero the availability, so these add new facts only. */
     facts: [
       { icon: "pin", label: "Based in", value: "Pune, India" },
-      { icon: "clock", label: "Experience", value: "6 years on the web" },
+      { icon: "clock", label: "Experience", value: "4+ years of experience" },
       { icon: "cube", label: "Speciality", value: "Motion, WebGL and front-end" },
       { icon: "signal", label: "Languages", value: "English, Hindi and Marathi" },
     ],
@@ -126,9 +126,10 @@ export const content = {
   },
 
   contact: {
+    copyrightYear: 2027,
     /** Figures that roll up like an odometer above the closing line. */
     stats: [
-      { value: 48, suffix: "+", label: "Projects shipped" },
+      { value: 4, suffix: "+", label: "Years of experience" },
       { value: 32, suffix: "", label: "Clients in 9 countries" },
       { value: 12, suffix: "", label: "Awards and mentions" },
     ],
