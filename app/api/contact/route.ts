@@ -46,6 +46,11 @@ export async function POST(request: Request) {
   const to = process.env.CONTACT_TO, from = process.env.SMTP_FROM || user;
   const port = Number(process.env.SMTP_PORT || 465);
   if (!host || !user || !pass || !to || !from || ![465, 587].includes(port)) {
+    const missing = [
+      !host && "SMTP_HOST", !user && "SMTP_USER", !pass && "SMTP_PASS",
+      !to && "CONTACT_TO", !from && "SMTP_FROM", ![465, 587].includes(port) && "SMTP_PORT",
+    ].filter(Boolean);
+    console.error("Portfolio contact: missing or invalid SMTP configuration:", missing.join(", "));
     return reply("Email delivery is not configured yet. Please contact me on LinkedIn.", 503);
   }
 
@@ -67,8 +72,13 @@ export async function POST(request: Request) {
     });
     if (result.rejected?.length || !result.accepted?.length) throw new Error("Recipient rejected");
     return reply("Message sent.", 200);
-  } catch {
-    console.error("Portfolio contact: SMTP delivery failed.");
+  } catch (error) {
+    // Log only diagnostic fields, never credentials, message content or raw SMTP responses.
+    const diagnostic = error as { code?: unknown; responseCode?: unknown };
+    console.error("Portfolio contact: SMTP delivery failed.", {
+      code: typeof diagnostic?.code === "string" && /^[A-Z0-9_]{1,40}$/.test(diagnostic.code) ? diagnostic.code : "UNKNOWN",
+      responseCode: typeof diagnostic?.responseCode === "number" ? diagnostic.responseCode : undefined,
+    });
     return reply("Message could not be sent right now. Please try again or contact me on LinkedIn.", 502);
   } finally { transporter.close(); }
 }
