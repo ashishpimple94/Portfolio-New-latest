@@ -1,0 +1,104 @@
+/* About: the dark page opens into paper through a growing window */
+
+.statement {
+  position: relative;
+  background: var(--color-ink);
+}
+
+/* With motion: a tall section, the stage sticks while the window opens and the words fill */
+@media (prefers-reduced-motion: no-preference) {
+  .statement {
+    height: 190svh;
+  }
+  .statement__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+.statement__stage {
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* The paper window; GSAP sets its starting clip-path, the CSS value is the open state */
+.statement__window {
+  position: relative;
+  height: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: max(56px, 8svh) var(--pad) max(24px, 4svh);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* The word seen through the small window before it opens */
+.statement__peek {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(36px, 5.6vw, calc(96 * var(--xl)));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  pointer-events: none;
+}
+
+.statement__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.statement__text {
+  font-weight: 600;
+  font-size: clamp(20px, min(3vw, 5.2svh), calc(46 * var(--xl)));
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  max-width: 21em;
+  overflow-wrap: break-word;
+}
+.statement__word {
+  display: inline;
+}
+.statement__word.is-underlined {
+  position: relative;
+}
+
+/* Ember line under the closing words; it spans the following space so the words read as one stroke */
+.statement__underline {
+  position: absolute;
+  left: 0;
+  right: -0.3em;
+  bottom: -0.04em;
+  height: max(2px, 0.06em);
+  border-radius: 999px;
+  background: var(--color-ember);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.statement__underline.is-last {
+  right: 0;
+}
+
+/* Reduced motion: the final state, no peek word */
+@media (prefers-reduced-motion: reduce) {
+  .statement__peek {
+    display: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .statement__peek {
+    font-size: clamp(36px, 11vw, 56px);
+  }
+  .statement__text {
+    font-size: clamp(18px, min(5.2vw, 3svh), 24px);
+    line-height: 1.14;
+  }
+}

@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #050507;
+  --color-ink-2: #0c0c11;
+  --color-paper: #f4f3f8;
+  --color-muted: #8d8ba0;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-ember: #ff5b2e;
+  --color-chrome-1: #ffffff;
+  --color-chrome-2: #d9d6f2;
+  --color-chrome-3: #8f8bb8;
+  --font-display: var(--font-display), "Montserrat", system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+:root {
+  /* One design pixel. It is 1px up to a 1680x900 window (every MacBook) and grows on larger screens
+     (iMac, Studio Display), so the layout scales up as a whole instead of stopping at its caps.
+     Use it as calc(N * var(--xl)) for sizes that should grow with it. */
+  --xl: clamp(1px, min(100vw / 1680, 100vh / 900), 1.6px);
+  --pad: clamp(18px, 3.2vw, calc(48 * var(--xl)));
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ink);
+  overflow-x: clip;
+}
+
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: #fff;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+}
+
+/* Small uppercase labels used across sections */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: calc(12 * var(--xl));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* The chrome look of the intro word, reused for big headings */
+.chrome-text {
+  background: linear-gradient(180deg, #ffffff 0%, #f1efff 38%, #c9c5ea 62%, #8f8bb8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skip-link {
+  position: fixed;
+  left: calc(12 * var(--xl));
+  top: calc(-60 * var(--xl));
+  z-index: 100;
+  padding: calc(10 * var(--xl)) calc(14 * var(--xl));
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: 8px;
+  font-size: calc(14 * var(--xl));
+}
+.skip-link:focus {
+  top: calc(12 * var(--xl));
+}

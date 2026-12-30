@@ -1,0 +1,307 @@
+/* The deck: gathered cards that fan into a pinwheel, then fold into a spinning ring */
+
+.deck {
+  --card-w: clamp(96px, min(11.4vw, 19.5vh), calc(180 * var(--xl)));
+  --card-h: calc(var(--card-w) * 4 / 3);
+  --card-r: calc(var(--card-w) * 0.065);
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+  background:
+    radial-gradient(90% 70% at 50% 50%, rgb(36 34 58 / 0.45) 0%, transparent 70%),
+    var(--color-ink);
+}
+
+.deck__frame {
+  position: absolute;
+  inset: 0;
+}
+
+/* A smaller collection can use larger cards without crowding the orbit. */
+.deck[data-count="5"] {
+  --card-w: clamp(100px, min(17vw, 24vh), calc(248 * var(--xl)));
+}
+
+.deck__head,
+.deck__foot {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: calc(24 * var(--xl));
+  pointer-events: none;
+}
+
+.deck__head {
+  top: calc(var(--pad) * 0.8 + 56 * var(--xl));
+  align-items: baseline;
+}
+
+.deck__count {
+  font-family: var(--font-mono);
+  font-size: calc(12 * var(--xl));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.deck__foot {
+  bottom: calc(var(--pad) * 0.8);
+  align-items: flex-end;
+}
+
+.deck__title {
+  max-width: 13ch;
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 2.5vw, calc(40 * var(--xl)));
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-paper);
+}
+
+.deck__now {
+  position: absolute;
+  left: 50%;
+  bottom: 0.3em;
+  translate: -50% 0;
+  white-space: pre;
+  font-family: var(--font-mono);
+  font-size: calc(12 * var(--xl));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-paper);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.deck[data-stage="ring"] .deck__now {
+  opacity: 1;
+}
+
+.deck__hint {
+  position: relative;
+  display: grid;
+  justify-items: end;
+  font-family: var(--font-mono);
+  font-size: calc(12 * var(--xl));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.deck__hint > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--xl));
+  padding: calc(9 * var(--xl)) calc(14 * var(--xl));
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    opacity 0.45s var(--ease-out),
+    translate 0.45s var(--ease-out);
+}
+
+.deck[data-stage="ring"] .deck__hint-scroll {
+  opacity: 0;
+  translate: 0 -8px;
+}
+
+/* the hint is hidden once the ring forms, so its wheel stops moving too */
+.deck[data-stage="ring"] .deck__mouse::after {
+  animation-play-state: paused;
+}
+
+.deck__mouse {
+  position: relative;
+  width: calc(12 * var(--xl));
+  height: calc(18 * var(--xl));
+  border: 1.5px solid currentColor;
+  border-radius: 7px;
+}
+
+.deck__mouse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 2px;
+  height: 4px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: currentColor;
+  animation: deck-wheel 1.6s var(--ease-out) infinite;
+}
+
+@keyframes deck-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+/* 3D: the stage is the camera; nothing between it and the cards may flatten the scene
+   (no opacity, filter, overflow, clip-path or blend modes on .deck__ring or .card) */
+.deck__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  perspective: calc(var(--card-w) * 9);
+  perspective-origin: 50% 46%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.deck__stage:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 12% 8%;
+  border: 1px dashed rgb(255 255 255 / 0.25);
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+.deck__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.card {
+  position: absolute;
+  left: calc(var(--card-w) / -2);
+  top: calc(var(--card-h) / -2);
+  width: var(--card-w);
+  height: var(--card-h);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--card-r);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--color-ink-2);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 18px 40px -18px rgb(0 0 0 / 0.7);
+}
+
+.card__back {
+  transform: rotateY(180deg);
+}
+
+.card__img {
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0.55) 100%);
+}
+
+.card__back-shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(5 5 7 / 0.55);
+}
+
+.card__num {
+  position: absolute;
+  left: 9%;
+  top: 7%;
+  font-family: var(--font-mono);
+  font-size: calc(var(--card-w) * 0.05 + 2px);
+  letter-spacing: 0.08em;
+  color: rgb(255 255 255 / 0.92);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.45);
+}
+
+.card__label {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 7%;
+  display: grid;
+  gap: 2px;
+  color: #fff;
+  line-height: 1.15;
+}
+
+.card__label b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(var(--card-w) * 0.07 + 3px);
+  letter-spacing: -0.01em;
+}
+
+.card__label em {
+  font-style: normal;
+  font-size: calc(var(--card-w) * 0.045 + 3px);
+  color: rgb(255 255 255 / 0.75);
+}
+
+@media (max-width: 699px) {
+  .deck {
+    --card-w: min(22vw, 104px);
+  }
+
+  .deck[data-count="5"] {
+    --card-w: min(28vw, 144px);
+  }
+
+  /* lift the cards so the fan clears the title at the bottom */
+  .deck__ring {
+    top: 43%;
+  }
+
+  .deck__stage {
+    perspective-origin: 50% 40%;
+  }
+
+  .deck__head {
+    top: calc(var(--pad) + 52px);
+  }
+
+  .deck__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .deck__now {
+    position: static;
+    translate: none;
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  .deck__hint {
+    justify-items: start;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,401 @@
+/* Identity: ID badge read by a scanner */
+
+.identity {
+  --badge-h: clamp(260px, calc(100vh - 330px), calc(440 * var(--xl)));
+  --badge-w: calc(var(--badge-h) * 0.64);
+  --gap: clamp(40px, 6vw, calc(96 * var(--xl)));
+  position: relative;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: clip;
+  padding: max(64px, 8vh) var(--pad) clamp(28px, 4vh, calc(48 * var(--xl)));
+}
+
+@media (min-width: 700px) {
+  .identity {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+
+.identity .eyebrow {
+  color: rgb(5 5 7 / 0.62);
+}
+
+.identity__title {
+  margin-top: calc(10 * var(--xl));
+  max-width: 26em;
+  font-weight: 600;
+  font-size: clamp(22px, 2.5vw, calc(36 * var(--xl)));
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+/* Badge on the left, facts on the right */
+.identity__stage {
+  display: grid;
+  grid-template-columns: var(--badge-w) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+  margin-top: clamp(20px, 3vh, calc(36 * var(--xl)));
+}
+
+.identity__card-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* One level of 3D: perspective here, the transform on the badge */
+.identity__badge-wrap {
+  position: relative;
+  perspective: 1100px;
+}
+
+.identity__badge {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--badge-w);
+  height: calc(var(--badge-w) / 0.64);
+  padding: calc(var(--badge-w) * 0.15) calc(var(--badge-w) * 0.075) calc(var(--badge-w) * 0.07);
+  border-radius: calc(var(--badge-w) * 0.065);
+  background: linear-gradient(160deg, #15151c 0%, var(--color-ink-2) 45%, var(--color-ink) 100%);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 34px 70px -30px rgb(5 5 7 / 0.55), 0 2px 6px rgb(5 5 7 / 0.18);
+  color: var(--color-paper);
+  overflow: hidden;
+}
+
+/* The punched slot for the clip */
+.identity__slot {
+  position: absolute;
+  top: 5cqi;
+  left: 50%;
+  width: 24cqi;
+  height: 4.4cqi;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: var(--color-paper);
+  box-shadow: inset 0 1px 3px rgb(5 5 7 / 0.45);
+}
+
+.identity__badge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4cqi;
+  font-size: 3.8cqi;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(244 243 248 / 0.6);
+}
+
+/* A contact chip drawn in CSS */
+.identity__chip {
+  position: relative;
+  width: 12cqi;
+  height: 9cqi;
+  border-radius: 1.8cqi;
+  background: linear-gradient(135deg, #ffffff 0%, #d9d6f2 45%, #8f8bb8 100%);
+}
+.identity__chip::before,
+.identity__chip::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgb(5 5 7 / 0.35);
+}
+.identity__chip::before {
+  inset: 26% 30%;
+  border-radius: 1cqi;
+}
+.identity__chip::after {
+  inset: 50% 0 auto;
+  border-width: 1px 0 0;
+}
+
+.identity__photo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 3cqi;
+  overflow: hidden;
+  background: #000;
+}
+.identity__photo img {
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+/* Faint scan lines over the photo */
+.identity__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+.identity__name {
+  margin-top: 5cqi;
+  font-weight: 800;
+  font-size: 15cqi;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.identity__role {
+  margin-top: 1.6cqi;
+  font-size: 4.4cqi;
+  color: rgb(244 243 248 / 0.72);
+}
+
+.identity__badge-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4cqi;
+  margin-top: 5cqi;
+  font-size: 3.9cqi;
+  letter-spacing: 0.12em;
+  color: rgb(244 243 248 / 0.86);
+}
+
+.identity__barcode {
+  width: 34cqi;
+  height: 8cqi;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgb(244 243 248 / 0.8) 0 1px,
+      transparent 1px 3px,
+      rgb(244 243 248 / 0.8) 3px 5px,
+      transparent 5px 6px,
+      rgb(244 243 248 / 0.8) 6px 7px,
+      transparent 7px 10px,
+      rgb(244 243 248 / 0.8) 10px 13px,
+      transparent 13px 15px
+    );
+}
+
+/* Read heights (one per fact) on the badge edge; each lights as the beam passes */
+.identity__marks {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4cqi;
+  pointer-events: none;
+}
+.identity__mark {
+  position: absolute;
+  right: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--color-ember);
+  transform-origin: 100% 50%;
+}
+
+/* The beam rides at the top of a full-size layer that moves down by its own height */
+.identity__scan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+.identity__beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-ember) 8%, #ffd6c8 50%, var(--color-ember) 92%, transparent 100%);
+  box-shadow: 0 0 10px 1px rgb(255 91 46 / 0.75);
+}
+/* The glow band it leaves above, and a little light ahead */
+.identity__beam::before,
+.identity__beam::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+}
+.identity__beam::before {
+  bottom: 100%;
+  height: 30cqi;
+  background: linear-gradient(to top, rgb(255 91 46 / 0.3), rgb(255 91 46 / 0.08) 45%, rgb(255 91 46 / 0));
+}
+.identity__beam::after {
+  top: 100%;
+  height: 5cqi;
+  background: linear-gradient(to bottom, rgb(255 91 46 / 0.25), rgb(255 91 46 / 0));
+}
+
+/* The verdict stamp over the badge corner */
+.identity__stamp {
+  position: absolute;
+  right: calc(var(--badge-w) * -0.2);
+  bottom: calc(var(--badge-w) * -0.12);
+  z-index: 3;
+  width: clamp(92px, calc(var(--badge-w) * 0.44), calc(148 * var(--xl)));
+  color: var(--color-ember);
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+.identity__stamp svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.identity__stamp circle {
+  fill: none;
+  stroke: currentColor;
+}
+.identity__stamp-outer {
+  stroke-width: 3;
+}
+.identity__stamp-inner {
+  stroke-width: 1.2;
+}
+.identity__stamp text {
+  font-family: var(--font-mono);
+  font-size: calc(8.4 * var(--xl));
+  font-weight: 600;
+  fill: currentColor;
+}
+.identity__tick {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.identity__readout {
+  margin-top: calc(14 * var(--xl));
+  font-size: calc(11 * var(--xl));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(5 5 7 / 0.62);
+}
+.identity__count {
+  color: var(--color-ink);
+}
+
+/* Facts: one row per read height */
+.identity__facts {
+  display: grid;
+  grid-template-rows: repeat(var(--facts, 4), minmax(0, 1fr));
+  height: calc(var(--badge-w) / 0.64);
+  max-width: calc(640 * var(--xl));
+}
+
+.identity__fact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(6 * var(--xl)) 0;
+}
+
+/* The rule starts at the badge side of the gap, like a leader line */
+.identity__rule {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: calc(var(--gap) * -0.6);
+  height: 1px;
+  background: rgb(5 5 7 / 0.18);
+  transform-origin: 0 50%;
+}
+
+.identity__fact dt {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--xl));
+  font-size: calc(11 * var(--xl));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(5 5 7 / 0.62);
+}
+
+.identity__icon {
+  flex: none;
+  width: calc(16 * var(--xl));
+  height: calc(16 * var(--xl));
+  fill: none;
+  stroke: var(--color-ember);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.identity__icon path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.identity__fact dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  font-size: clamp(15px, 1.5vw, calc(23 * var(--xl)));
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Short desktop windows */
+@media (min-width: 700px) and (max-height: 760px) {
+  .identity {
+    padding-top: calc(56 * var(--xl));
+  }
+  .identity__title {
+    font-size: clamp(20px, 2.1vw, calc(29 * var(--xl)));
+  }
+  .identity__fact dd {
+    font-size: clamp(15px, 1.3vw, calc(19 * var(--xl)));
+  }
+}
+
+/* Phones: no pin, badge on top, facts below */
+@media (max-width: 699px) {
+  .identity {
+    --badge-w: min(62vw, 240px);
+    --gap: 0px;
+    padding: 64px var(--pad) 72px;
+  }
+  .identity__stage {
+    display: flex;
+    flex-direction: column;
+    margin-top: 28px;
+  }
+  .identity__card-col {
+    align-items: center;
+  }
+  .identity__stamp {
+    right: calc(var(--badge-w) * -0.1);
+    bottom: calc(var(--badge-w) * -0.1);
+  }
+  .identity__readout {
+    margin-top: 20px;
+  }
+  .identity__facts {
+    grid-template-rows: none;
+    height: auto;
+    margin-top: 28px;
+  }
+  .identity__fact {
+    padding: 12px 0;
+  }
+  .identity__rule {
+    left: 0;
+  }
+  .identity__fact dd {
+    font-size: 18px;
+  }
+}
