@@ -328,7 +328,6 @@ export function Contact() {
         <button type="button" onClick={() => scrollToHash("#top")} className="contact__top">
           Back to top
         </button>
-        <span>{contact.credit}</span>
       </div>
     </footer>
   );

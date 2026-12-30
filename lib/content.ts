@@ -139,7 +139,6 @@ export const content = {
       { label: "LinkedIn", href: "https://www.linkedin.com/in/ashish-pimple-569338b9/" },
       { label: "GitHub", href: "https://github.com/ashishpimple94" },
     ],
-    credit: "Template by Biios",
   },
 
   projects: [
