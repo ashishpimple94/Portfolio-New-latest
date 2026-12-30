@@ -136,10 +136,8 @@ export const content = {
     title: "Let's build something that moves.",
     cta: "Start a project",
     socials: [
-      { label: "Instagram", href: "https://instagram.com/" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/ashish-pimple-569338b9/" },
-      { label: "Dribbble", href: "https://dribbble.com/" },
-      { label: "GitHub", href: "https://github.com/" },
+      { label: "GitHub", href: "https://github.com/ashishpimple94" },
     ],
     credit: "Template by Biios",
   },
