@@ -130,8 +130,7 @@ export const content = {
     /** Figures that roll up like an odometer above the closing line. */
     stats: [
       { value: 4, suffix: "+", label: "Years of experience" },
-      { value: 32, suffix: "", label: "Clients in 9 countries" },
-      { value: 12, suffix: "", label: "Awards and mentions" },
+      { value: 20, suffix: "+", label: "Projects delivered" },
     ],
     eyebrow: "Contact",
     title: "Let's build something that moves.",

@@ -11,7 +11,7 @@
 /* Stats row with odometer numbers */
 .contact__stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(24 * var(--xl)) clamp(16px, 3vw, calc(40 * var(--xl)));
   padding-bottom: clamp(28px, 3.5vw, calc(44 * var(--xl)));
   border-bottom: 1px solid var(--color-line);
@@ -238,7 +238,7 @@
 }
 
 @media (max-width: 699px) {
-  /* Three stats stay in one row at 390px wide */
+  /* Both stats stay in one row on phones */
   .contact__stats {
     gap: 16px 12px;
   }
