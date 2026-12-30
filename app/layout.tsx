@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { content } from "@/lib/content";
 import "./globals.css";
 import "./hero.css";
@@ -12,15 +12,15 @@ import "./services.css";
 import "./contact.css";
 
 // The chrome intro word and big headings: a round, heavy geometric sans
-const display = Montserrat({
-  subsets: ["latin"],
-  weight: ["600", "800"],
+const display = localFont({
+  src: "./fonts/montserrat-latin.woff2",
+  weight: "100 900",
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const sans = localFont({ src: "./fonts/geist-latin.woff2", weight: "100 900", variable: "--font-sans", display: "swap" });
+const mono = localFont({ src: "./fonts/geist-mono-latin.woff2", weight: "100 900", variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: content.meta.title,

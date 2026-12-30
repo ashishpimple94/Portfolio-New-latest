@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
     // Next 16 only allows listed qualities; other values snap to the closest one
     qualities: [60, 75, 85],
   },
+  // Hostinger's older GLIBC cannot load native Next SWC. Webpack supports the
+  // WASM fallback, and the precompiled stylesheet avoids Tailwind's native
+  // scanner/optimizer during the production build. Local Turbopack dev is unchanged.
+  webpack(config, { webpack }) {
+    config.plugins.push(new webpack.NormalModuleReplacementPlugin(/^\.\/globals\.css$/, "./globals.hostinger.css"));
+    return config;
+  },
   turbopack: {
     rules: {
       // Tailwind runs on global CSS only. Renaming a *.module.css file through this

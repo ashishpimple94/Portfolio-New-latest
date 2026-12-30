@@ -5,7 +5,8 @@
   "description": "Rohit: a portfolio template by Biios with a spark intro and a deck that fans into a spinning orbit",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
+    "css:compile": "node design/scripts/compile-hostinger-css.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
