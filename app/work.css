@@ -140,10 +140,6 @@
   background: rgb(255 255 255 / 0.06);
   border-color: rgb(255 255 255 / 0.24);
 }
-.work-card__cta-arrow {
-  font-size: 17px;
-  line-height: 1;
-}
 @media (hover: hover) {
   .work-card__cta:hover {
     background: var(--color-ember);

@@ -169,7 +169,7 @@ export function WorkIndex() {
                   <h3 className="work-card__name work-card__line font-display">{p.name}</h3>
                   <p className="work-card__meta work-card__line font-mono">
                     {p.kind}
-                    <span className="work-card__cta-arrow" aria-hidden="true">{"\u2197"}</span>
+                    <span aria-hidden="true"> {"\u00b7"} </span>
                         <span className="sr-only">, </span>
                     {p.year}
                   </p>
@@ -183,7 +183,7 @@ export function WorkIndex() {
                         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       >
                         {content.work.cta}
-                        <span aria-hidden="true"> ↗</span>
+                        <span className="cta-arrow" aria-hidden="true" />
                         <span className="sr-only">
                           {": " + p.name + (external ? `, ${content.work.newTab}` : "")}
                         </span>
